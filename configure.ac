@@ -28,6 +28,16 @@ AM_CONFIG_HEADER(config.h)
 AM_PROG_LIBTOOL
 dnl AC_ARG_PROGRAM
 AC_PROG_CC
+
+dnl GCC 15+ defaults to C23, where "void f();" means "void f(void)".
+dnl The sources rely on old-style unprototyped declarations, so force gnu17.
+AC_MSG_CHECKING([whether $CC accepts -std=gnu17])
+save_CFLAGS="$CFLAGS"
+CFLAGS="$CFLAGS -std=gnu17"
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+  [AC_MSG_RESULT([yes])],
+  [AC_MSG_RESULT([no]); CFLAGS="$save_CFLAGS"])
+
 AC_PROG_INSTALL
 AC_PROG_MAKE_SET
 
