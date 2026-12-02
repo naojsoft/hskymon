@@ -22,6 +22,10 @@
 # 3. The gdk-pixbuf-query-loaders and gtk-update-icon-cache steps above are
 #    needed once after creating the env; the gtk3 package only updates the
 #    hicolor icon cache.
+# 4. The generated autotools files (configure, Makefile.in, aclocal.m4, ...)
+#    are committed, so make never reruns autoconf/automake on its own.
+#    After editing configure.ac or a Makefile.am, run "autoreconf -fi"
+#    and commit the regenerated files.
 name: hskymon
 channels:
   - conda-forge

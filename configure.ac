@@ -14,6 +14,12 @@ dnl set $target
 AC_CANONICAL_SYSTEM
 
 AM_INIT_AUTOMAKE($PACKAGE, $VERSION, no-define)
+AC_CONFIG_MACRO_DIR([m4])
+
+dnl The generated build files are committed to git, whose checkouts do not
+dnl preserve timestamps.  Only regenerate them automatically when configured
+dnl with --enable-maintainer-mode; otherwise run autoreconf -fi by hand.
+AM_MAINTAINER_MODE
 dnl AC_DEFINE_UNQUOTED(PACKAGE, "$PACKAGE")
 dnl AC_DEFINE_UNQUOTED(VERSION, "$VERSION")
 AC_SUBST(PACKAGE)
