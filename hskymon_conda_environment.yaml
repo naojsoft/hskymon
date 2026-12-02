@@ -1,0 +1,51 @@
+#############################
+## Build hskymon for Gen2: ##
+#############################
+# conda env create -f hskymon_conda_environment.yaml
+# conda activate hskymon
+# export XDG_DATA_DIRS=$CONDA_PREFIX/share:$XDG_DATA_DIRS
+# gdk-pixbuf-query-loaders --update-cache
+# gtk-update-icon-cache $CONDA_PREFIX/share/icons/Adwaita/
+# ./configure --with-gtk3 --with-xmlrpc
+# make
+#############################
+##         Notes:          ##
+#############################
+# 1. LD_LIBRARY_PATH and PKG_CONFIG_PATH do not need to be set.  The conda
+#    gcc embeds an RPATH to $CONDA_PREFIX/lib in the binary, and the conda
+#    pkg-config searches $CONDA_PREFIX/lib/pkgconfig by default.
+# 2. XDG_DATA_DIRS must include $CONDA_PREFIX/share when running hskymon,
+#    so GTK can find its schemas and icon themes.  Activating the env sets
+#    it automatically; if hskymon is launched without activating the env,
+#    set it explicitly first:
+#    export XDG_DATA_DIRS=$CONDA_PREFIX/share:$XDG_DATA_DIRS
+# 3. The gdk-pixbuf-query-loaders and gtk-update-icon-cache steps above are
+#    needed once after creating the env; the gtk3 package only updates the
+#    hicolor icon cache.
+name: hskymon
+channels:
+  - conda-forge
+dependencies:
+  # build tools
+  - c-compiler
+  - make
+  - autoconf
+  - automake
+  - libtool
+  - pkg-config
+  # libraries
+  - gtk3
+  - glib
+  - gdk-pixbuf
+  - librsvg
+  - libcurl
+  - openssl
+  - libxml2
+  - libxml2-devel
+  - xmlrpc-c
+  - json-c
+  - zlib
+  - expat
+  # Pinned: newer Adwaita releases dropped the full-color legacy icons
+  # that GTK3 applications such as hskymon rely on.
+  - adwaita-icon-theme==41.0
